@@ -5,8 +5,8 @@
 
 # constants
 baseDir=$(cd `dirname "$0"`;pwd)
-rootDir=$(cd $baseDir/../../../../../../../../..;pwd)
-PKG_NAME=com.chatopera.tutorials.java.spring
+rootDir=$(cd $baseDir/../../../../../..;pwd)
+PKG_NAME=tutorials.spring
 CLASSPATH_EXT="$rootDir/tools/spring/spring-aop-5.1.0.RELEASE.jar:$rootDir/tools/spring/spring-context-5.1.0.RELEASE.jar:$rootDir/tools/spring/spring-expression-5.1.0.RELEASE.jar:$rootDir/tools/spring/spring-beans-5.1.0.RELEASE.jar:$rootDir/tools/spring/spring-core-5.1.0.RELEASE.jar:$rootDir/tools/spring/spring-jcl-5.1.0.RELEASE.jar"
 
 # functions
