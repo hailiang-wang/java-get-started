@@ -14,6 +14,10 @@ package tutorials.aspectj;
 
 import junit.framework.TestCase;
 
+/**
+ * 课程内容
+ * https://liaoxuefeng.com/books/java/annotation/define-annotation/index.html
+ */
 public class SecuredMethodTest extends TestCase {
     public void testMethod() {
         SecuredMethod service = new SecuredMethod();

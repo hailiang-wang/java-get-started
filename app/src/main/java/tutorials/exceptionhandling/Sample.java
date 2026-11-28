@@ -10,23 +10,23 @@
  *
  */
 
-// https://liaoxuefeng.com/books/java/exception/java-exception/index.html
 package tutorials.exceptionhandling;
 
+/**
+ * 课程内容
+ * https://liaoxuefeng.com/books/java/exception/java-exception/index.html
+ */
 public class Sample {
 
     public Sample() {
-
     }
 
-    void run(final String msg) throws SampleException {
-        throw new SampleException(msg);
-    }
-
-    // nestted class
-    class SampleException extends Exception {
-        public SampleException(final String msg) {
-            super(msg);
+    public String run(final String msg) throws SampleRuntimeException {
+        if (msg.equalsIgnoreCase("great")) {
+            return "Ok";
+        } else {
+//            throw new SampleException(msg);
+            throw new SampleRuntimeException(msg);
         }
     }
 
@@ -34,11 +34,8 @@ public class Sample {
 
         // 自定义Exception
         Sample s = new Sample();
-        try {
-            s.run("some error message.");
-        } catch (SampleException e) {
-            e.printStackTrace();
-        }
+//        s.run("some error message."); // 发生了异常 SampleException
+        s.run("ss"); // 发生了异常 SampleException
 
         // 使用assert
         try {
@@ -51,13 +48,17 @@ public class Sample {
         }
 
         // 使用系统的Exception
-        if (args.length == 0) {
-            throw new IllegalArgumentException("no args?");
-        }
+//        if (args.length == 0) {
+//            throw new IllegalArgumentException("no args?");
+//        }
+
+        System.out.println("Done");
 
         // TODO
         // 1. 区分runtime exception and exception
         // 2. 什么时候使用 assert
+
+
     }
 
 }

@@ -12,6 +12,10 @@
 
 package tutorials.reflection;
 
+/**
+ * 课程内容
+ * https://liaoxuefeng.com/books/java/reflection/proxy/index.html
+ */
 public class Sample {
     public static void main(String[] args) {
         TargetInterface t = (TargetInterface) ProxyTarget.createProxy(

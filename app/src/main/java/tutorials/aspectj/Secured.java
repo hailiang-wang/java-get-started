@@ -22,4 +22,3 @@ import java.lang.annotation.Target;
 public @interface Secured {
     public boolean isLocked() default false;
 }
-
