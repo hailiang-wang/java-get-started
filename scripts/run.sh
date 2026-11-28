@@ -18,6 +18,9 @@ if [ -z "$1" ]; then
     echo "example: $0 com.chatopera.tutorials.java.aop.Sample"
 fi
 
+cd $rootDir
+source localrc
+
 javaClassFullname=$1
 javaClassPath=${javaClassFullname//\./\/}
 
@@ -30,15 +33,13 @@ echo "Compile java class " `pwd`/$javaClassPath "to" `pwd`/$javaClassCompiled ".
 
 cd $baseDir/../app/src/main/java
 if [ -f $javaClassPath ]; then
+    echo `pwd`">> compile" $javaClassPath
     set -x
     pwd
     javac -classpath "$CLASSPATH_EXT:`pwd`" $javaClassPath
-    set +x
     if [ $? -eq 0 ]; then
         echo "Compiled successfully."
-        set -x
         java -ea -classpath "$CLASSPATH_EXT:`pwd`" $javaClassCompiled
-        set +x
     else
         exit $?
     fi

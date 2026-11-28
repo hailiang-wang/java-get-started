@@ -14,7 +14,7 @@
     <aspects>
         <aspect name="tutorials.aspectj.SecuredMethodAspect"/>
         <weaver options="-verbose -showWeaveInfo">
-            <include within="com.chatopera.tutorials.java.aspectj.*"/>
+            <include within="tutorials.aspectj.*"/>
         </weaver>
     </aspects>
 </aspectj>

@@ -10,7 +10,7 @@
  *  https://o7planning.org/en/10257/java-aspect-oriented-programming-tutorial-with-aspectj#a27249
  */
 
-package com.chatopera.tutorials.java.aop;
+package tutorials.aop;
 
 public aspect HelloAspectJ {
 
@@ -25,6 +25,4 @@ public aspect HelloAspectJ {
     after() : callSayHello()  {
         System.out.println("After call sayHello");
     }
-
-
 }

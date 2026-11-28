@@ -6,13 +6,13 @@
 
 # constants
 baseDir=$(cd `dirname "$0"`;pwd)
-rootDir=$(cd $baseDir/../../../../../../../../..;pwd)
+rootDir=$(cd $baseDir/../../../../../..;pwd)
 export PATH=$PATH:$rootDir/tools/bin
 
 # export PATH=$PATH:~/java/aspect/bin
-PKG_NAME=com.chatopera.tutorials.java.aop
+PKG_NAME=tutorials.aop
 CLASSPATH_EXT="$rootDir/app/src/main/java:$rootDir/tools/lib/aspectjrt.jar:$rootDir/tools/lib/aspectjtools.jar:$rootDir/tools/lib/aspectjweaver.jar"
-CLASS_NAME=com.chatopera.tutorials.java.aop.Sample
+CLASS_NAME=tutorials.aop.Sample
 
 # functions
 
