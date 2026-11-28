@@ -10,22 +10,20 @@
  *
  */
 
+// https://liaoxuefeng.com/books/java/exception/java-exception/index.html
 package tutorials.exceptionhandling;
 
 public class Sample {
-
 
     public Sample() {
 
     }
 
-    void throwException(final String msg) throws SampleException {
+    void run(final String msg) throws SampleException {
         throw new SampleException(msg);
     }
 
-
     // nestted class
-
     class SampleException extends Exception {
         public SampleException(final String msg) {
             super(msg);
@@ -37,7 +35,7 @@ public class Sample {
         // 自定义Exception
         Sample s = new Sample();
         try {
-            s.throwException("some error message.");
+            s.run("some error message.");
         } catch (SampleException e) {
             e.printStackTrace();
         }

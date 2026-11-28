@@ -141,7 +141,7 @@
     <repositories>
         <repository>
             <id>project-local-repo</id>
-            <url>file://${project.basedir}/../lib/repo</url>
+            <url>file://${project.basedir}/../assets/repo</url>
         </repository>
         <repository>
             <id>aliyunmaven</id>
