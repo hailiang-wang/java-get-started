@@ -11,6 +11,7 @@ public class Main {
 
     public static void main(String[] args) {
 
+        // horse 是 Horse 实例/ Instance; Horse 是菜谱，horse 是按照菜谱制作出来的一个实际的一盘菜
         Horse horse = new Horse();
         Movementable dog = new Dog();
 

@@ -25,16 +25,41 @@ public class Sample {
         if (msg.equalsIgnoreCase("great")) {
             return "Ok";
         } else {
-//            throw new SampleException(msg);
+            // throw new SampleException(msg);
             throw new SampleRuntimeException(msg);
         }
+    }
+
+    /**
+     * 计算斐波那契数列第 n 项（F(0) = 0, F(1) = 1）。
+     *
+     * @param n 非负整数索引
+     * @return 第 n 项斐波那契数
+     * @throws IllegalArgumentException 当 n 为负数时抛出
+     * @throws ArithmeticException      当结果超出 long 表示范围时抛出
+     */
+    public long fibonacci(final int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("n must be non-negative, got: " + n);
+        }
+        if (n <= 1) {
+            return n;
+        }
+        long prev = 0;
+        long curr = 1;
+        for (int i = 2; i <= n; i++) {
+            long next = Math.addExact(prev, curr);
+            prev = curr;
+            curr = next;
+        }
+        return curr;
     }
 
     public static void main(String[] args) {
 
         // 自定义Exception
         Sample s = new Sample();
-//        s.run("some error message."); // 发生了异常 SampleException
+        // s.run("some error message."); // 发生了异常 SampleException
         s.run("ss"); // 发生了异常 SampleException
 
         // 使用assert
@@ -48,16 +73,17 @@ public class Sample {
         }
 
         // 使用系统的Exception
-//        if (args.length == 0) {
-//            throw new IllegalArgumentException("no args?");
-//        }
+        // https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html
+        // https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/RuntimeException.html
+        if (args.length == 0) {
+            throw new IllegalArgumentException("no args?");
+        }
 
         System.out.println("Done");
 
         // TODO
         // 1. 区分runtime exception and exception
         // 2. 什么时候使用 assert
-
 
     }
 
